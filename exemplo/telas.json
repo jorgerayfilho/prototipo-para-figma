@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "largura": 1440,
+  "altura": 900,
+  "fonteReserva": "Roboto",
+  "ignorar": "[data-figma-ignore]",
+  "figma": { "x": 0, "y": 0 },
+  "telas": [
+    { "id": "pedidos", "nome": "Pedidos - Lista", "secao": "01 - Pedidos", "subsecao": "Lista" },
+    { "id": "pedidos_novo", "nome": "Pedidos - Novo pedido", "secao": "01 - Pedidos", "subsecao": "Lista", "estado": "Modal de novo pedido", "modal": true,
+      "passos": [ { "clicar": "Novo pedido" } ] }
+  ]
+}
