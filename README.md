@@ -14,8 +14,6 @@ Ela foi testada no Claude (Cowork e Claude Code) e segue o formato aberto de ski
 6. A IA mostra a lista de telas e estados que encontrou. Confirme ou corrija antes de ela seguir.
 7. Abra o Figma. As telas aparecem na página que você escolheu, organizadas em seções por fluxo.
 
-<img src="assets/pedido.png" alt="Pedido pronto para copiar" width="100%">
-
 ```text
 Use a skill prototipo-para-figma.
 
@@ -54,8 +52,6 @@ Num projeto real, eu precisava levar 47 telas de um protótipo em código para o
 Ligar as telas aos componentes do seu design system fica de fora. Esse passo vem depois, com quem cuida do design system.
 
 ## Como funciona
-
-<img src="assets/como-funciona.png" alt="Como funciona: 1. captura no navegador, 2. conversão em auto layout, 3. montagem no Figma" width="100%">
 
 1. **Captura.** A IA abre o protótipo num Chromium, chega em cada estado (clicando, preenchendo campos, abrindo modais) e mede todos os elementos visíveis.
 2. **Conversão.** As medidas viram uma especificação com auto layout. Antes de ir ao Figma, um simulador confere se o auto layout reproduz as posições do navegador.
