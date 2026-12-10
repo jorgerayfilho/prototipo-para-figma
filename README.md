@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Protótipo para Figma: leva as telas de um protótipo feito com IA para o Figma, em frames editáveis com auto layout" width="100%">
+<img src="assets/banner.png" alt="Protótipo para Figma: leva as telas do protótipo da IA para o Figma, em frames editáveis com auto layout" width="100%">
 
 Esta skill pega as telas de um protótipo que roda no navegador (um artefato do Claude, um link do Lovable, do v0 ou do ChatGPT, um projeto local, o código do Figma Make) e reconstrói cada uma no Figma em frames editáveis, com auto layout, os mesmos textos do protótipo e ícones em vetor.
 
