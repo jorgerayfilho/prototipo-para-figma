@@ -1,24 +1,20 @@
-# Protótipo para Figma
+<img src="assets/banner.png" alt="Protótipo para Figma: leva as telas de um protótipo feito com IA para o Figma, em frames editáveis com auto layout" width="100%">
 
-**Do protótipo feito com IA para frames editáveis no Figma, com auto layout, sem redesenhar nada.**
+Esta skill pega as telas de um protótipo que roda no navegador (um artefato do Claude, um link do Lovable, do v0 ou do ChatGPT, um projeto local, o código do Figma Make) e reconstrói cada uma no Figma em frames editáveis, com auto layout, os mesmos textos do protótipo e ícones em vetor.
 
-Uma skill para o Claude que pega as telas de um protótipo que roda no navegador (um artefato do Claude, um link do Lovable, do v0 ou do ChatGPT, um projeto local, o código do Figma Make) e reconstrói cada uma no Figma como frames editáveis, com auto layout, textos reais e ícones em vetor.
+Ela foi testada no Claude (Cowork e Claude Code) e segue o formato aberto de skills, então também roda em outras ferramentas de IA que leem skills e executam código no seu computador, como Codex, Gemini CLI e Cursor.
 
----
+## Como usar
 
-## Comece aqui: passo a passo bem simples
+1. Baixe o arquivo `prototipo-para-figma.zip` na página de [Releases](../../releases/latest). Ele tem só a pasta da skill, que é o que a IA precisa.
+2. Instale a skill na sua ferramenta de IA (veja [Como instalar](#como-instalar)). Se preferir, mande o link deste repositório para a IA e peça para ela instalar a skill.
+3. Conecte o Figma à sua ferramenta pelo servidor MCP oficial do Figma, com a sua conta e permissão de edição no arquivo de destino.
+4. Separe o link do protótipo e o link do arquivo do Figma onde as telas vão ficar.
+5. Numa conversa nova, cole o pedido abaixo trocando o que está entre `< >`.
+6. A IA mostra a lista de telas e estados que encontrou. Confirme ou corrija antes de ela seguir.
+7. Abra o Figma. As telas aparecem na página que você escolheu, organizadas em seções por fluxo.
 
-Pense assim: o Claude é um ajudante que sabe copiar desenhos. A skill é o caderno de instruções que ensina ele a copiar o seu protótipo para dentro do Figma.
-
-1. **Pegue o caderno.** Baixe o arquivo `prototipo-para-figma.skill` na página de [Releases](../../releases) (ou o ZIP do repositório).
-2. **Entregue o caderno ao Claude.** No Claude (app ou site), vá em **Configurações › Capacidades › Skills** e envie o arquivo.
-3. **Deixe o Claude entrar no Figma.** Em **Configurações › Conectores**, ligue o **Figma** e entre com a sua conta.
-4. **Separe dois links.** O link do protótipo (o que abre no navegador) e o link do arquivo do Figma onde as telas vão ficar.
-5. **Cole o pedido abaixo** numa conversa nova, troque o que está entre `< >` e aperte Enter.
-6. **Responda quando ele perguntar.** Ele mostra a lista de telas que achou; você confirma ou corrige.
-7. **Abra o Figma.** As telas aparecem na página que você escolheu, organizadas em seções.
-
-### Pedido pronto para copiar
+<img src="assets/pedido.png" alt="Pedido pronto para copiar" width="100%">
 
 ```text
 Use a skill prototipo-para-figma.
@@ -36,92 +32,95 @@ Antes de montar no Figma, me mostre a lista de telas e estados para eu confirmar
 No fim, me diga quantas telas criou, onde estão, quais fontes trocou e o que decidiu sozinho.
 ```
 
-> A skill não roda sozinha: ela só ensina o Claude. Quem dá a partida é esse pedido.
-
-### Repositório ou arquivo `.skill`?
-
-São a mesma coisa em dois formatos:
-
-- **O repositório** (esta página) é a fonte: README, exemplo, licença e a pasta `skill/prototipo-para-figma`. É ele que vai para o GitHub.
-- **O arquivo `.skill`** é só a pasta `skill/prototipo-para-figma` compactada, pronta para enviar ao Claude. Publique-o como anexo de uma *Release* para quem não quer mexer em pastas.
+A skill só entra em ação quando você manda esse pedido.
 
 ## Por que isso existe
 
-Hoje dá para prototipar muito rápido com IA. O problema vem depois: o time de design trabalha e documenta no Figma, e o protótipo está em código. Recriar cada tela à mão leva dias, e plugins que "importam" um site costumam entregar camadas soltas, sem auto layout, difíceis de editar.
+Prototipar com IA ficou muito mais rápido, mas uma parte do processo não acompanhou: levar o protótipo para um programa de design como o Figma. As ferramentas de IA ainda não exportam o que geram como arquivo editável, e os plugins que importam um site costumam entregar camadas soltas, sem auto layout e difíceis de editar.
 
-Num projeto real, eu precisava levar 47 telas de um protótipo em código para o arquivo do Figma do time, para a designer seguir com o refino e ligar aos componentes. Em vez de redesenhar, montei com o Claude um método que mede a tela no navegador e reconstrói a mesma estrutura no Figma. As 47 telas ficaram com diferença de até 2 px na maioria, e editáveis de verdade.
+Isso aparece em vários momentos do trabalho. No handoff e na documentação, o Figma do time fica atrás do protótipo. Quando a IA não acerta uma tela por falta de contexto, muitas vezes é mais rápido ajustar direto no Figma do que tentar mais um prompt. E na ideação dá para partir de uma tela que a IA já fez e esboçar em cima dela.
 
-Esta skill é esse método, generalizado para qualquer protótipo.
+Num projeto real, eu precisava levar 47 telas de um protótipo em código para o arquivo do Figma do time, para a designer seguir com o refino e ligar aos componentes. Em vez de redesenhar, montei um método que mede cada tela no navegador e reconstrói a mesma estrutura no Figma. Esta skill é esse método, adaptado para qualquer protótipo.
 
 ## O que você recebe
 
-- Frames com **auto layout** inferido do CSS (direção, espaçamento, padding, alinhamento, preencher ou abraçar o conteúdo).
-- **Texto real**, com fonte, peso, tamanho, altura de linha e cor.
-- **Ícones e ilustrações em vetor** (SVG), bordas, raios, sombras e degradês.
-- **Formulários desenhados de forma nativa**: campos, checkbox, radio, select.
-- **Seções organizadas** no Figma por fluxo e por estado, com o nome de cada tela.
-- Uma **conferência automática**: o Claude compara cada elemento com o navegador e diz o que ficou fora do lugar.
+- Frames com auto layout tirado do CSS: direção, espaçamento, padding, alinhamento e se o elemento preenche ou abraça o conteúdo.
+- Os mesmos textos do protótipo, com fonte, peso, tamanho, altura de linha e cor.
+- Ícones e ilustrações em vetor (SVG), com bordas, raios, sombras e degradês.
+- Campos, checkbox, radio e select desenhados como elementos do Figma.
+- Seções no Figma separadas por fluxo e por estado, com o nome de cada tela.
+- Uma conferência no fim: a IA compara cada elemento com o navegador e diz o que ficou fora do lugar.
 
-O que ela não faz: ligar as telas aos componentes do seu design system. Esse é o passo seguinte, feito por quem cuida do design system.
+Ligar as telas aos componentes do seu design system fica de fora. Esse passo vem depois, com quem cuida do design system.
 
 ## Como funciona
 
-```
-Protótipo no navegador ──► 1. Captura ──► 2. Conversão ──► 3. Montagem no Figma
- (artefato, link,           mede cada       infere o          cria frames, textos e
-  código local)             elemento        auto layout e     vetores pelo conector
-                                            confere           oficial e confere de novo
-```
+<img src="assets/como-funciona.png" alt="Como funciona: 1. captura no navegador, 2. conversão em auto layout, 3. montagem no Figma" width="100%">
 
-1. **Captura.** O Claude abre o protótipo num Chromium, chega em cada estado (clicando, preenchendo, abrindo modais) e mede todos os elementos visíveis.
-2. **Conversão.** Os dados viram uma especificação com auto layout. Antes de ir ao Figma, um simulador confere se o auto layout reproduz as posições do navegador.
-3. **Montagem.** A especificação vai ao Figma em lotes e um script monta os frames pelo conector oficial do Figma. No fim, ele mede de novo e informa as diferenças.
+1. **Captura.** A IA abre o protótipo num Chromium, chega em cada estado (clicando, preenchendo campos, abrindo modais) e mede todos os elementos visíveis.
+2. **Conversão.** As medidas viram uma especificação com auto layout. Antes de ir ao Figma, um simulador confere se o auto layout reproduz as posições do navegador.
+3. **Montagem.** A especificação vai ao Figma em lotes e um script monta os frames pelo servidor MCP oficial do Figma. No fim, ele mede tudo de novo e informa as diferenças.
 
 ## Cenários
 
-| De onde vem o protótipo | Funciona? |
+| De onde vem o protótipo | Como a skill chega nele |
 |---|---|
-| Artefato do Claude | Sim, é o caminho mais direto |
-| Link publicado (Lovable, v0, Bolt, ChatGPT, Vercel, Netlify) | Sim, se abrir sem login |
-| Código local (React, Vue, HTML) | Sim |
-| Figma Make | Sim, exportando o código |
+| Artefato do Claude | É o caminho mais direto. A IA salva o artefato numa pasta e abre num servidor local. |
+| Link publicado (Lovable, v0, Bolt, ChatGPT, Vercel, Netlify) | Usa o link direto, desde que ele abra sem login. Se pedir login, baixe o código e siga como código local. |
+| Código local (React, Vue, HTML) | Roda o projeto (`npm run dev`) ou serve a pasta do build, que carrega mais rápido. |
+| Figma Make | Exporte o código do Make e siga como código local. |
 
-Detalhes de cada um em [`skill/prototipo-para-figma/referencias/cenarios.md`](skill/prototipo-para-figma/referencias/cenarios.md).
+Mais detalhes em [`cenarios.md`](skill/prototipo-para-figma/referencias/cenarios.md).
 
 ## O que você vai precisar
 
-- **Claude com ambiente que roda código**: Claude Code ou Cowork.
-- **Conector do Figma** ligado ao Claude, com permissão de edição no arquivo de destino.
-- **Node 18+, Python 3 e Playwright com Chromium** no ambiente (o Claude instala se faltar).
+- Uma ferramenta de IA que leia skills e rode código no seu computador: Claude Code, Cowork, Codex, Gemini CLI ou Cursor.
+- O servidor MCP oficial do Figma conectado a essa ferramenta, com permissão de edição no arquivo de destino.
+- Node 18 ou mais novo, Python 3 e Playwright com Chromium. Se faltar algum, a IA instala.
 
 ## Como instalar
 
-**Claude Code**
+O jeito mais rápido é usar o instalador [`skills`](https://github.com/vercel-labs/skills), que serve para várias ferramentas. No terminal:
+
 ```bash
-git clone https://github.com/<seu-usuario>/prototipo-para-figma.git
-cp -r prototipo-para-figma/skill/prototipo-para-figma ~/.claude/skills/
-cd ~/.claude/skills/prototipo-para-figma/scripts && npm install && npx playwright install chromium
+npx skills add jorgerayfilho/prototipo-para-figma
 ```
 
-**Claude.ai ou Cowork**
-1. Baixe o repositório como ZIP (botão **Code › Download ZIP**).
-2. Compacte só a pasta `skill/prototipo-para-figma` num ZIP.
-3. Em **Configurações › Capacidades › Skills**, envie esse ZIP.
+Ele pergunta em qual ferramenta instalar. Para escolher direto e deixar a skill disponível em todos os projetos (`-g`):
 
-## Primeiro uso
+| Ferramenta | Comando | Onde a skill fica |
+|---|---|---|
+| Claude Code | `npx skills add jorgerayfilho/prototipo-para-figma -a claude-code -g` | `~/.claude/skills/` |
+| Codex (OpenAI) | `npx skills add jorgerayfilho/prototipo-para-figma -a codex -g` | `~/.agents/skills/` |
+| Gemini CLI | `npx skills add jorgerayfilho/prototipo-para-figma -a gemini-cli -g` | `~/.gemini/skills/` |
+| Cursor | `npx skills add jorgerayfilho/prototipo-para-figma -a cursor -g` | `~/.cursor/skills/` |
 
-Com a skill instalada e o conector do Figma ligado, peça ao Claude:
+**Claude no app ou no site (inclui o Cowork):** baixe o `prototipo-para-figma.zip` na página de [Releases](../../releases/latest) e envie em **Configurações › Capacidades › Skills**.
 
-> Leva as telas deste protótipo para o Figma: `<link do protótipo>`.
-> Arquivo de destino: `<link do Figma>`, página "Telas do protótipo".
+**ChatGPT:** use pelo Codex, que é a ferramenta da OpenAI que roda skills e código no seu computador.
 
-O Claude vai:
-1. abrir o protótipo e listar as telas e os estados que encontrou, para você confirmar;
-2. capturar e converter, mostrando a conferência de cada tela;
-3. montar tudo no Figma, em seções por fluxo;
-4. devolver um resumo com o que foi criado e o que precisa de atenção.
+Na primeira vez, a skill precisa das dependências dos scripts. A IA costuma instalar sozinha, mas, se quiser fazer na mão, rode na pasta `scripts` da skill:
 
-Para testar sem um projeto real, use a pasta [`exemplo/`](exemplo): uma página simples com lista de pedidos e um modal.
+```bash
+npm install && npx playwright install chromium
+```
+
+## Primeiro teste
+
+A pasta [`exemplo`](exemplo) tem uma página simples, com uma lista de pedidos e um modal, para você testar sem um projeto de verdade. Sirva a pasta com `python3 -m http.server 8765` e peça para a IA levar as telas de `http://localhost:8765/index.html` para o seu arquivo do Figma.
+
+## Limitações
+
+- Peso de fonte que o Figma não tem (Medium, por exemplo) cai para o peso mais próximo, e a IA avisa quais fontes trocou.
+- Fontes de ícone como PrimeIcons, Font Awesome e Bootstrap Icons só viram vetor se você indicar o arquivo SVG da fonte. Ícones em SVG, como Lucide, Heroicons e Phosphor, funcionam direto.
+- Material Symbols e outras fontes de ícone por ligadura não são lidas. Troque por SVG no protótipo ou desenhe os ícones depois no Figma.
+- Imagens chegam como retângulo cinza, a não ser que sejam enviadas junto com o lote.
+- Menus, popovers e tooltips só aparecem se a tela for capturada com eles abertos, e hover e animações não existem num frame estático.
+- Degradê radial, filtros e `backdrop-filter` viram cor sólida ou somem.
+- Páginas muito longas podem acumular alguns pixels de diferença no fim.
+- Nada fica ligado aos componentes do design system.
+
+A lista completa, com o que fazer em cada caso, está em [`limitacoes.md`](skill/prototipo-para-figma/referencias/limitacoes.md).
 
 ## Estrutura
 
@@ -129,9 +128,10 @@ Para testar sem um projeto real, use a pasta [`exemplo/`](exemplo): uma página 
 prototipo-para-figma/
 ├── README.md
 ├── LICENSE
+├── assets/                      imagens deste README
 ├── exemplo/                     página de exemplo e telas.json
 └── skill/prototipo-para-figma/
-    ├── SKILL.md                 o passo a passo que o Claude segue
+    ├── SKILL.md                 o passo a passo que a IA segue
     ├── referencias/
     │   ├── cenarios.md          como servir cada tipo de protótipo
     │   ├── limitacoes.md        o que não sai perfeito e o que fazer
@@ -140,7 +140,7 @@ prototipo-para-figma/
         ├── capturar.js          abre o protótipo e mede cada tela
         ├── ser.js               serializador que roda dentro da página
         ├── converter.js         gera a especificação com auto layout
-        ├── conv.js              inferência de auto layout e simulador
+        ├── conv.js              cálculo do auto layout e simulador
         ├── plano.js             seções e posições no Figma
         ├── empacotar.js         empacota os lotes em PNG
         ├── pngpack.py           grava os dados dentro de um PNG
@@ -149,19 +149,15 @@ prototipo-para-figma/
         └── figma-montar.js      modelo da chamada ao use_figma
 ```
 
-## Limitações
+## Próximas versões
 
-As principais: peso de fonte que o Figma não tem cai para o mais próximo; fontes de ícone precisam do arquivo SVG da fonte; imagens chegam como espaço reservado se não forem enviadas; nada fica ligado a componentes. Lista completa em [`limitacoes.md`](skill/prototipo-para-figma/referencias/limitacoes.md).
-
-## Próximos passos
-
-- Ligar automaticamente as telas aos componentes de um design system (Material Design 3, PrimeNG ou o do seu time).
-- Versão mobile no mesmo fluxo.
+- Ligar as telas aos componentes de um design system, como Material Design 3, PrimeNG ou o do seu time.
+- Telas de celular no mesmo fluxo.
 - Envio automático das imagens do protótipo.
 
 ## Contribua
 
-Achou um caso que não sai bem? Abra uma issue com o link (ou o código) do protótipo e um print do resultado no Figma.
+Se algum protótipo não sair bem, abra uma issue com o link ou o código dele e um print do resultado no Figma.
 
 ## Licença
 
