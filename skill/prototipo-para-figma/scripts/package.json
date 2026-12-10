@@ -1,0 +1,8 @@
+{
+  "name": "prototipo-para-figma-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scripts da skill prototipo-para-figma: captura o protótipo no navegador e monta frames editáveis no Figma.",
+  "license": "MIT",
+  "dependencies": { "playwright": "^1.48.0" }
+}
